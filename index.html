@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRJ HOME ESSENTIALS | Your Home. Our Priority. — Gurugram & Manesar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              navy: '#141E30',
+              amber: '#F59E0B',
+              amberHover: '#D97706',
+              teal: '#0D9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .hero-gradient {
+      background: linear-gradient(125deg, rgba(11, 19, 43, 0.96) 0%, rgba(20, 30, 48, 0.90) 55%, rgba(245, 158, 11, 0.25) 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+    /* Custom scrollbar for booking selector */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
+
+  <!-- Notification Toast Banner (Replaces alert) -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- TOP INFO BAR (Inspired by modern dark-navy & amber header) -->
+  <header class="bg-[#080E20] text-white border-b border-slate-800 relative z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-house-chimney-crack"></i>
+        </div>
+        <div>
+          <span class="block text-lg sm:text-xl font-black tracking-tight text-white leading-none">
+            SRJ <span class="text-amber-400">HOME ESSENTIALS</span>
+          </span>
+          <span class="text-[11px] font-medium text-amber-300/90 tracking-wider uppercase">
+            Your Home. Our Priority.
+          </span>
+        </div>
+      </a>
+
+      <!-- Contact & Location Highlights -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="tel:+919050568087" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-slate-800/90 border border-amber-500/40 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+            <i class="fa-solid fa-phone-volume"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Call Us Anytime</p>
+            <p class="text-sm font-bold text-white group-hover:text-amber-400 transition">+91 9050568087</p>
+          </div>
+        </a>
+
+        <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-slate-800/90 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Instant WhatsApp</p>
+            <p class="text-sm font-bold text-white group-hover:text-emerald-400 transition">9050568087</p>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-slate-800/90 border border-sky-500/40 flex items-center justify-center text-sky-400">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">Service Area</p>
+            <p class="text-sm font-bold text-white">Gurugram & Manesar, Haryana</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corner Admin Login Button & Mobile Menu Trigger -->
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminModal()" id="headerAdminBtn" class="px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition" title="Owner Admin Login">
+          <i class="fa-solid fa-user-shield text-amber-400"></i>
+          <span id="adminBtnLabel">Admin Login</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg bg-slate-800 text-white hover:bg-slate-700">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN NAVIGATION BAR -->
+    <nav class="bg-[#111B36] border-t border-slate-800/80 sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-14">
+          <!-- Desktop Nav Links -->
+          <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+            <a href="#home" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-amber-400 bg-slate-800/60">Home</a>
+            <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/40 transition">About Us</a>
+            <a href="#services-explorer" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/40 transition flex items-center gap-1">
+              Services <span class="text-[10px] bg-amber-500 text-slate-950 font-extrabold px-1.5 py-0.5 rounded-full">39</span>
+            </a>
+            <a href="#blog" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/40 transition">Blog</a>
+            <a href="#contact" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/40 transition">Contact</a>
+          </div>
+
+          <!-- Right Action Buttons in Nav -->
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button onclick="focusServiceSearch()" class="w-9 h-9 rounded-full border border-slate-600 hover:border-amber-400 text-slate-200 hover:text-amber-400 flex items-center justify-center transition" title="Search Services">
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </button>
+            <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-300 text-xs font-bold uppercase tracking-wider transition">
+              <i class="fa-regular fa-calendar-check"></i> Book Schedule
+            </button>
+            <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide shadow-lg shadow-amber-500/25 transition">
+              <span>GET A QUOTE</span>
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden bg-[#0E172E] border-t border-slate-800 px-4 pt-3 pb-4 space-y-2">
+        <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-amber-400 bg-slate-800/60">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">About Us</a>
+        <a href="#services-explorer" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">All 39 Services</a>
+        <a href="#blog" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">Blog</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">Contact</a>
+        <div class="pt-2 border-t border-slate-800 flex flex-wrap gap-2">
+          <a href="tel:+919050568087" class="flex-1 text-center py-2.5 rounded-lg bg-teal-600 text-white text-xs font-bold">
+            <i class="fa-solid fa-phone mr-1"></i> Call 9050568087
+          </a>
+          <button onclick="toggleMobileMenu(); openBookingModal();" class="flex-1 text-center py-2.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">
+            Book Schedule
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION (Matching dark-navy & vibrant amber technician/home-care portal aesthetic) -->
+  <section id="home" class="relative overflow-hidden bg-[#0B132B] text-white">
+    <!-- Background Decorative Image + Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        id="heroBgImage"
+        src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80"
+        onerror="this.src='https://placehold.co/1600x900/0B132B/F59E0B?text=SRJ+HOME+ESSENTIALS'"
+        alt="SRJ Home Essentials Gurugram & Manesar"
+        class="w-full h-full object-cover opacity-25"
+      />
+      <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+
+    <!-- Left Social Strip (Desktop) -->
+    <div class="hidden xl:flex flex-col items-center gap-4 fixed left-4 top-1/2 -translate-y-1/2 z-30 bg-slate-900/80 backdrop-blur-md border border-slate-700/70 py-4 px-2.5 rounded-full shadow-xl">
+      <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-emerald-400 transition" title="WhatsApp">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+      </a>
+      <a href="tel:+919050568087" class="text-slate-300 hover:text-amber-400 transition" title="Call Us">
+        <i class="fa-solid fa-phone text-sm"></i>
+      </a>
+      <a href="#services-explorer" class="text-slate-300 hover:text-sky-400 transition" title="All Services">
+        <i class="fa-solid fa-grid-2 text-sm"></i>
+      </a>
+      <a href="#contact" class="text-slate-300 hover:text-rose-400 transition" title="Location">
+        <i class="fa-solid fa-location-dot text-sm"></i>
+      </a>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span>Service Area: Gurugram & Manesar, Haryana</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
+            Trustworthy &amp; Efficient <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-300">
+              All-In-One Home Services
+            </span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Welcome to <strong class="text-white">SRJ HOME ESSENTIALS</strong> — <em>Your Home. Our Priority.</em> From deep home cleaning, plumbing, electrical &amp; AC repair to verified medicine delivery, daily groceries, shifting, salon at home, and 39+ complete residential &amp; commercial services across <strong class="text-amber-300">Gurugram &amp; Manesar</strong>.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button onclick="openBookingModal()" class="px-7 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-xl shadow-amber-500/25 transform hover:-translate-y-0.5 transition flex items-center gap-2.5">
+              <i class="fa-solid fa-calendar-plus text-lg"></i>
+              <span>BOOK A SCHEDULE</span>
+            </button>
+
+            <a href="#services-explorer" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base uppercase tracking-wide backdrop-blur-sm transition flex items-center gap-2">
+              <span>OUR SERVICES</span>
+              <i class="fa-solid fa-arrow-down text-amber-400"></i>
+            </a>
+
+            <a href="tel:+919050568087" class="px-5 py-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-teal-600/25 transition flex items-center gap-2">
+              <i class="fa-solid fa-phone"></i>
+              <span>9050568087</span>
+            </a>
+          </div>
+
+          <!-- Quick Popular Service Pills -->
+          <div class="pt-3">
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Popular Categories in Gurugram &amp; Manesar:</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="quickBookCategory('cat-1')" class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-medium transition">Home Cleaning</button>
+              <button onclick="quickBookCategory('cat-2')" class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-medium transition">Medicine Delivery</button>
+              <button onclick="quickBookCategory('cat-3')" class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-medium transition">Plumbing</button>
+              <button onclick="quickBookCategory('cat-4')" class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-medium transition">Electrical</button>
+              <button onclick="quickBookCategory('cat-5')" class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-medium transition">AC Repair</button>
+              <button onclick="quickBookCategory('cat-16')" class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-medium transition">Daily Grocery</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Technician / Home Care Hero Photo + Google Rating Badge) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-2xl bg-slate-900">
+            <img
+              id="heroTechnicianImage"
+              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x900/141E30/F59E0B?text=SRJ+Expert+Team'"
+              alt="SRJ Home Essentials Technician"
+              class="w-full h-[380px] sm:h-[440px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B] via-transparent to-transparent"></div>
+
+            <!-- Floating Rating Card (Inspired by Second Reference Image) -->
+            <div class="absolute top-4 right-4 bg-white text-slate-900 rounded-2xl p-3.5 shadow-xl border border-slate-100 animate-float">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-black text-sm">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1 text-amber-500 text-xs">
+                    <span class="font-black text-slate-900 text-sm">4.9</span>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-medium">Trusted in Gurugram &amp; Manesar</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Overlay Info -->
+            <div class="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-amber-400 font-bold uppercase">39+ Service Categories</p>
+                <p class="text-sm font-bold text-white">One-Stop Doorstep Solution</p>
+              </div>
+              <button onclick="openBookingModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold whitespace-nowrap transition">
+                Book Now <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR (Inspired by Pristine Trust Strip) -->
+  <section class="bg-[#0F2544] text-white py-6 border-y border-slate-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="flex items-center gap-3.5 bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Verified Professionals</h3>
+            <p class="text-xs text-slate-300">Background-checked &amp; skilled staff</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">100% Satisfaction</h3>
+            <p class="text-xs text-slate-300">Quality service guaranteed every time</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Fast Doorstep Response</h3>
+            <p class="text-xs text-slate-300">Same-day service across Gurugram &amp; Manesar</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Transparent Pricing</h3>
+            <p class="text-xs text-slate-300">Honest rates with zero hidden charges</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & BUSINESS OVERVIEW SECTION -->
+  <section id="about" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Image Collage -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x650/0D9488/FFFFFF?text=SRJ+Home+Care'"
+              alt="Clean & Modern Home in Gurugram"
+              class="w-full h-[360px] object-cover"
+            />
+            <div class="p-6 bg-gradient-to-r from-[#0B132B] to-[#1E293B] text-white">
+              <div class="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-amber-400 font-bold">Owner &amp; Founder</p>
+                  <p class="text-lg font-extrabold">SRJ — SRJ Home Essentials</p>
+                  <p class="text-xs text-slate-300 mt-0.5"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> Gurugram &amp; Manesar, Haryana</p>
+                </div>
+                <div class="flex gap-2">
+                  <a href="tel:+919050568087" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 transition">
+                    <i class="fa-solid fa-phone mr-1"></i> 9050568087
+                  </a>
+                  <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition">
+                    <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right About Text -->
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-700 font-bold text-xs uppercase tracking-wider border border-teal-200">
+            About SRJ Home Essentials
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
+            More Than Just A Service — <span class="text-amber-600">Complete Peace of Mind</span> For Your Home &amp; Office
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            <strong>SRJ HOME ESSENTIALS</strong> (<em>"Your Home. Our Priority."</em>) is Gurugram &amp; Manesar's premier all-in-one doorstep service platform founded by <strong>SRJ</strong>. Whether you reside in DLF Phases, Sushant Lok, Sohna Road, Golf Course Extension, Palam Vihar, Sector 56, New Gurgaon, or IMT Manesar, we bring <strong>39 specialized service categories</strong> right to your doorstep.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed">
+            Instead of calling dozens of different vendors, you can rely on one trusted partner for <strong>Deep Home Cleaning, Verified Chemist Medicine Delivery, Plumbing, Electrical, AC Repair, Appliance Servicing, Carpentry, Painting, Pest Control, Packers &amp; Movers, Domestic Help, Salon at Home, Driver Services, Daily Groceries, IT/Laptop Repair, Solar &amp; Building Maintenance</strong>, and much more.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+              <span class="text-sm font-semibold text-slate-800">Consistent, reliable &amp; on-time visits</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+              <span class="text-sm font-semibold text-slate-800">Verified chemists for prescription medicines</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+              <span class="text-sm font-semibold text-slate-800">Direct WhatsApp &amp; Call support: 9050568087</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+              <span class="text-sm font-semibold text-slate-800">Serving Residential, Societies &amp; Commercial</span>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <button onclick="openBookingModal()" class="px-6 py-3.5 rounded-xl bg-[#0B132B] hover:bg-slate-800 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-amber-400"></i>
+              <span>Schedule Any Service Now</span>
+            </button>
+            <a href="tel:+919050568087" class="px-6 py-3.5 rounded-xl border-2 border-slate-200 hover:border-amber-500 text-slate-800 font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-phone-volume text-amber-600"></i>
+              <span>Call: +91 9050568087</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 39 SERVICE CATEGORIES EXPLORER (Clean, colorful cards + Search & Filter) -->
+  <section id="services-explorer" class="py-16 bg-gradient-to-b from-slate-50 via-amber-50/30 to-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider mb-3">
+          39+ All-In-One Service Categories
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900">
+          Services To Suit Every Need in <span class="text-teal-700">Gurugram &amp; Manesar</span>
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Search any service below or browse through our 39 specialized categories. Click any service or category to book instantly!
+        </p>
+      </div>
+
+      <!-- Search & Quick Filter Controls -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200/90 p-4 sm:p-5 mb-8 sticky top-14 z-30">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input
+              type="text"
+              id="mainServiceSearch"
+              oninput="renderServiceGrid()"
+              placeholder="Search any service (e.g. Sofa cleaning, AC gas filling, Medicine, Plumber, Maid, Driver, Laptop repair...)"
+              class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm font-medium text-slate-800"
+            />
+            <button onclick="clearMainSearch()" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="categoryDropdownFilter" onchange="renderServiceGrid()" class="px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-700 focus:border-amber-500 outline-none max-w-[240px]">
+              <option value="ALL">All 39 Categories</option>
+            </select>
+
+            <a href="tel:+919050568087" class="px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm whitespace-nowrap flex items-center gap-2 shadow-sm transition">
+              <i class="fa-solid fa-phone"></i>
+              <span class="hidden sm:inline">Call Now</span>
+            </a>
+
+            <button onclick="openBookingModal()" class="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm whitespace-nowrap flex items-center gap-2 shadow-sm transition">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Book Now</span>
+            </button>
+          </div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500">
+          <span id="serviceResultCounter">Showing all 39 categories</span>
+          <span class="text-amber-700 font-semibold"><i class="fa-solid fa-circle-info mr-1"></i>Click any service chip to select &amp; book</span>
+        </div>
+      </div>
+
+      <!-- Dynamic 39 Categories Grid -->
+      <div id="servicesGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP (Inspired by Second Image Bottom Banner) -->
+  <section class="py-10 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-r from-teal-50 via-amber-50 to-orange-50 border border-amber-200/80 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-md">
+        <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+          <div class="w-16 h-16 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-3xl shadow-lg shrink-0">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">Need Immediate Assistance in Gurugram or Manesar?</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Get a fast quote on WhatsApp, call us directly, or schedule multiple services online in 30 seconds.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <a href="tel:+919050568087" class="px-5 py-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-900 text-slate-900 font-bold text-sm flex items-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-phone text-teal-600"></i> 9050568087
+          </a>
+          <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Let’s chat on WhatsApp!
+          </a>
+          <button onclick="openBookingModal()" class="px-6 py-3.5 rounded-xl bg-[#0B132B] hover:bg-slate-800 text-amber-400 font-extrabold text-sm flex items-center gap-2 shadow-md transition">
+            <span>BOOK A SCHEDULE</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG SECTION -->
+  <section id="blog" class="py-16 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs uppercase tracking-wider mb-2">
+            Home Care Tips &amp; Guides
+          </span>
+          <h2 class="text-3xl font-black text-slate-900">Latest From Our <span class="text-amber-600">Gurugram Home Blog</span></h2>
+        </div>
+        <button onclick="openBookingModal()" class="text-sm font-bold text-teal-700 hover:text-teal-800 flex items-center gap-1">
+          Book Expert Maintenance <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Blog 1 -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col">
+          <img
+            src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/800x500/0F2544/F59E0B?text=Deep+Cleaning+Guide'"
+            alt="Deep Home Cleaning Checklist"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-2 text-xs text-amber-600 font-bold mb-2">
+              <span><i class="fa-solid fa-sparkles mr-1"></i> Home Cleaning</span>
+              <span>•</span>
+              <span class="text-slate-400">Gurugram Living</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">Complete Deep Cleaning Checklist for Gurugram Apartments &amp; Villas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">
+              Dust from construction and seasonal weather in NCR requires thorough kitchen chimney degreasing, sofa shampooing, bathroom descaling, and overhead water tank sanitization every quarter.
+            </p>
+            <button onclick="quickBookCategory('cat-1')" class="mt-4 pt-3 border-t border-slate-100 text-left text-xs font-extrabold text-teal-700 hover:text-amber-600 transition flex items-center justify-between">
+              <span>Book Home Cleaning Service</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col">
+          <img
+            src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/800x500/0D9488/FFFFFF?text=Verified+Medicines'"
+            alt="Verified Medicine Delivery"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-2 text-xs text-emerald-600 font-bold mb-2">
+              <span><i class="fa-solid fa-pills mr-1"></i> Health &amp; Safety</span>
+              <span>•</span>
+              <span class="text-slate-400">Verified Chemists</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">Why Verified Chemist Medicine Delivery Matters for Your Family</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">
+              At SRJ Home Essentials, all medicines are sourced strictly through licensed and verified chemists in Gurugram &amp; Manesar, ensuring authentic batch quality and proper prescription verification.
+            </p>
+            <button onclick="quickBookCategory('cat-2')" class="mt-4 pt-3 border-t border-slate-100 text-left text-xs font-extrabold text-teal-700 hover:text-amber-600 transition flex items-center justify-between">
+              <span>Order Verified Medicine Delivery</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Blog 3 -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col">
+          <img
+            src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80"
+            onerror="this.src='https://placehold.co/800x500/F59E0B/0B132B?text=AC+and+Electrical+Care'"
+            alt="AC & Electrical Maintenance"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-2 text-xs text-sky-600 font-bold mb-2">
+              <span><i class="fa-solid fa-snowflake mr-1"></i> AC &amp; Appliances</span>
+              <span>•</span>
+              <span class="text-slate-400">Energy Saving</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">How Regular AC Servicing &amp; Inverter Checkups Cut Power Bills by 25%</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">
+              Clogged AC filters, low refrigerant gas, and loose MCB connections increase electricity consumption during Haryana summers. Preventive servicing keeps cooling optimal and safe.
+            </p>
+            <button onclick="quickBookCategory('cat-5')" class="mt-4 pt-3 border-t border-slate-100 text-left text-xs font-extrabold text-teal-700 hover:text-amber-600 transition flex items-center justify-between">
+              <span>Schedule AC &amp; Electrical Check</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-16 bg-[#0B132B] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs uppercase tracking-wider border border-amber-400/30">
+            Contact Us
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black">
+            Get In Touch With <span class="text-amber-400">SRJ Home Essentials</span>
+          </h2>
+          <p class="text-slate-300 text-base">
+            Have a question or need urgent home/commercial service in Gurugram or Manesar? Reach out directly to Owner <strong>SRJ</strong> via phone, WhatsApp, or instant online booking.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Business Owner</p>
+                <p class="text-base font-extrabold text-white">SRJ — SRJ HOME ESSENTIALS</p>
+              </div>
+            </div>
+
+            <a href="tel:+919050568087" class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 p-4 rounded-2xl transition">
+              <div class="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Direct Contact Number</p>
+                <p class="text-base font-extrabold text-white">+91 9050568087</p>
+              </div>
+            </a>
+
+            <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 p-4 rounded-2xl transition">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">WhatsApp Chat &amp; Quotes</p>
+                <p class="text-base font-extrabold text-emerald-400">Let’s chat on WhatsApp! (+91 9050568087)</p>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+              <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Office &amp; Service Location</p>
+                <p class="text-base font-extrabold text-white">Gurugram &amp; Manesar, Haryana</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quick Action Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <h3 class="text-2xl font-black text-slate-900 mb-2">Fast Doorstep Booking</h3>
+            <p class="text-sm text-slate-600 mb-6">
+              Select one or multiple services from our 39 categories, detect your live GPS address or type it manually, and get an instant Booking ID.
+            </p>
+
+            <div class="space-y-4">
+              <button onclick="openBookingModal()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-base uppercase tracking-wide shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-calendar-check text-xl"></i>
+                <span>Open Service Booking Form</span>
+              </button>
+
+              <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition flex items-center justify-center gap-2.5 shadow-md">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Let’s chat on WhatsApp!</span>
+              </a>
+
+              <a href="tel:+919050568087" class="w-full py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-phone text-teal-600"></i>
+                <span>Call Owner SRJ: 9050568087</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#060B18] text-slate-400 py-10 border-t border-slate-800/80 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left">
+        <p class="text-white font-extrabold text-base">SRJ HOME ESSENTIALS</p>
+        <p class="text-xs text-amber-400">Your Home. Our Priority. | Gurugram &amp; Manesar, Haryana</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 text-xs font-semibold">
+        <a href="#home" class="hover:text-amber-400 transition">Home</a>
+        <a href="#about" class="hover:text-amber-400 transition">About Us</a>
+        <a href="#services-explorer" class="hover:text-amber-400 transition">All 39 Services</a>
+        <a href="#blog" class="hover:text-amber-400 transition">Blog</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      </div>
+      <div class="text-xs text-slate-500 text-center md:text-right">
+        &copy; <span id="yearSpan"></span> SRJ Home Essentials. Owner: SRJ.
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP & CALL BUTTONS (Bottom Right for easy mobile & desktop access) -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+    <a href="tel:+919050568087" class="w-12 h-12 rounded-full bg-teal-600 hover:bg-teal-500 text-white shadow-xl flex items-center justify-center text-lg transition transform hover:scale-110" title="Call 9050568087">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+    <a href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-2xl transition transform hover:scale-110" title="Let’s chat on WhatsApp!">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOOK A SCHEDULE MODAL (Service Selector + Search + GPS + Receipt)     -->
+  <!-- ===================================================================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-r from-[#0B132B] to-[#1E293B] text-white px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+              <i class="fa-solid fa-calendar-check text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black">Book A Service Schedule</h3>
+              <p class="text-xs text-amber-300">SRJ HOME ESSENTIALS • Gurugram &amp; Manesar</p>
+            </div>
+          </div>
+          <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- STEP 1: SERVICE SELECTION & CUSTOMER FORM -->
+        <div id="bookingFormView" class="p-5 sm:p-7 space-y-6">
+          <!-- Service Search & Multi-Category Picker -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <label class="text-sm font-extrabold text-slate-900">
+                1. Choose Service(s) From All 39 Categories <span class="text-rose-600">*</span>
+              </label>
+              <span id="selectedCountBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                0 Services Selected
+              </span>
+            </div>
+
+            <!-- Search Input inside Booking Modal -->
+            <div class="relative mb-3">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input
+                type="text"
+                id="modalServiceSearch"
+                oninput="renderModalServiceList()"
+                placeholder="Type to search service (e.g., Bathroom cleaning, Plumber, Medicine, AC repair, Cook...)"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-amber-500 outline-none text-sm"
+              />
+            </div>
+
+            <!-- Selected Services Chips Preview -->
+            <div id="selectedServicesChips" class="flex flex-wrap gap-1.5 mb-3"></div>
+
+            <!-- Scrollable Categories & Services List -->
+            <div id="modalServiceList" class="max-h-60 overflow-y-auto custom-scroll space-y-3 pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Customer Details Form (No OTP Required) -->
+          <form id="customerBookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+            <h4 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2">
+              2. Customer Details (No OTP Required)
+            </h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Customer Name -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Customer Full Name <span class="text-rose-600">*</span></label>
+                <input
+                  type="text"
+                  id="custName"
+                  required
+                  placeholder="Enter your full name"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm"
+                />
+              </div>
+
+              <!-- Live GPS Location Button + Address -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-xs font-bold text-slate-700">Full Address (Gurugram / Manesar) <span class="text-rose-600">*</span></label>
+                  <button type="button" onclick="detectLiveLocation()" id="gpsBtn" class="text-xs font-extrabold text-teal-700 hover:text-teal-800 flex items-center gap-1 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200 transition">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>Use Live Location</span>
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="custAddress"
+                  required
+                  placeholder="House/Flat No, Sector/Society, Gurugram or Manesar"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm"
+                />
+              </div>
+
+              <!-- Personal Contact Number -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Personal Contact Number <span class="text-rose-600">*</span></label>
+                <input
+                  type="tel"
+                  id="custPhone1"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  placeholder="10-digit primary mobile number"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm"
+                />
+              </div>
+
+              <!-- Second Contact Number (Mandatory) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Second / Alternate Contact Number <span class="text-rose-600">*</span></label>
+                <input
+                  type="tel"
+                  id="custPhone2"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  placeholder="10-digit alternate mobile number (Mandatory)"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- Optional Note -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Time / Special Note (Optional)</label>
+              <input
+                type="text"
+                id="custNote"
+                placeholder="e.g., Today at 4:00 PM or urgent visit needed"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 outline-none text-sm"
+              />
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+              <button type="button" onclick="closeBookingModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition">
+                Cancel
+              </button>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-sm uppercase tracking-wide shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Final Submit Booking</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 2: BOOKING CONFIRMATION RECEIPT VIEW -->
+        <div id="bookingSuccessView" class="hidden p-6 sm:p-8 text-center space-y-6">
+          <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto shadow-inner">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider mb-2">
+              Booking Confirmed Successfully
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900">Thank You For Choosing SRJ Home Essentials!</h3>
+            <p class="text-sm text-slate-600 mt-1">Your booking details have been prepared for our team via WhatsApp &amp; Email.</p>
+          </div>
+
+          <!-- Receipt Summary Box -->
+          <div class="max-w-xl mx-auto bg-slate-50 border-2 border-dashed border-amber-400 rounded-2xl p-5 text-left space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <span class="text-xs font-bold uppercase text-slate-500">Booking ID</span>
+              <span id="receiptBookingId" class="text-base font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200">SRJ-2026-0000</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <p class="text-xs text-slate-500 font-semibold">Customer Name</p>
+                <p id="receiptName" class="font-bold text-slate-900">—</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-semibold">Registered Contact Numbers</p>
+                <p id="receiptPhones" class="font-bold text-slate-900">—</p>
+              </div>
+            </div>
+            <div class="text-sm">
+              <p class="text-xs text-slate-500 font-semibold">Service Address</p>
+              <p id="receiptAddress" class="font-bold text-slate-900">—</p>
+          <span id="receiptServices" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- EmailJS Notification Status Notice -->
+          <div id="emailDispatchStatus" class="max-w-xl mx-auto text-xs rounded-xl px-4 py-2.5 border font-semibold"></div>
+
+          <!-- Instant WhatsApp & Email Dispatch Actions + Back to Webpage -->
+          <div class="max-w-xl mx-auto space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a id="receiptWhatsappLink" href="https://wa.me/919050568087" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Let’s chat on WhatsApp!</span>
+              </a>
+              <a id="receiptEmailLink" href="mailto:sarveshrajshahi18@gmail.com" class="py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                <i class="fa-solid fa-envelope text-lg"></i>
+                <span>Send Copy via Email</span>
+              </a>
+            </div>
+
+            <button onclick="resetAndCloseBooking()" class="w-full py-3.5 rounded-xl bg-[#0B132B] hover:bg-slate-800 text-amber-400 font-extrabold text-sm uppercase tracking-wider transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to Webpage</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN LOGIN & DASHBOARD MODAL (Owner Management Portal)               -->
+  <!-- ===================================================================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+        <!-- Admin Modal Header -->
+        <div class="bg-[#0B132B] text-white px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+              <i class="fa-solid fa-user-shield text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-black">SRJ Owner Admin Control Panel</h3>
+              <p class="text-xs text-slate-300">Manage Services, Rates, Images &amp; Customer Bookings</p>
+            </div>
+          </div>
+          <button onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- ADMIN LOGIN SCREEN -->
+        <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto">
+          <div class="text-center mb-6">
+            <h4 class="text-2xl font-black text-slate-900">Owner Sign In</h4>
+            <p class="text-xs text-slate-500 mt-1">Authorized access only to update rates, images &amp; services</p>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Admin Email / Username</label>
+              <input
+                type="email"
+                id="adminEmailInput"
+                required
+                placeholder="Enter admin email"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-slate-700">Password</label>
+                <button type="button" onclick="toggleForgotPassword(true)" class="text-xs font-bold text-amber-600 hover:underline">
+                  Forgot Password?
+                </button>
+              </div>
+              <input
+                type="password"
+                id="adminPassInput"
+                required
+                placeholder="Enter password"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 outline-none text-sm"
+              />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wide shadow-md transition">
+              Login to Dashboard
+            </button>
+          </form>
+
+          <!-- Forgot Password Box -->
+          <div id="forgotPasswordBox" class="hidden mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs space-y-2.5">
+            <p class="font-extrabold text-amber-900"><i class="fa-solid fa-key mr-1"></i> Password Recovery</p>
+            <p class="text-slate-700">Enter your registered owner email to send a password reset request or verify recovery:</p>
+            <div class="flex gap-2">
+              <input type="email" id="recoveryEmailInput" placeholder="Registered owner email" class="flex-1 px-3 py-2 rounded-lg border border-amber-300 bg-white outline-none" />
+              <button type="button" onclick="triggerPasswordRecovery()" class="px-3 py-2 rounded-lg bg-[#0B132B] text-amber-400 font-bold">Send</button>
+            </div>
+            <button type="button" onclick="toggleForgotPassword(false)" class="text-slate-500 underline">Back to login</button>
+          </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD SCREEN (After Login) -->
+        <div id="adminDashboardView" class="hidden p-5 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchAdminTab('servicesTab')" id="tabBtnServices" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">
+                Edit Rates &amp; Services
+              </button>
+              <button onclick="switchAdminTab('addNewTab')" id="tabBtnAdd" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">
+                + Add Service / Category
+              </button>
+              <button onclick="switchAdminTab('imagesTab')" id="tabBtnImages" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">
+                Update Banner Images
+              </button>
+              <button onclick="switchAdminTab('appsScriptTab')" id="tabBtnAppsScript" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">
+                Google Apps Script Web App
+              </button>
+              <button onclick="switchAdminTab('bookingsTab')" id="tabBtnBookings" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">
+                Customer Bookings (<span id="bookingCountAdmin">0</span>)
+              </button>
+            </div>
+            <button onclick="adminLogout()" class="px-3.5 py-2 rounded-xl bg-rose-100 text-rose-700 font-bold text-xs hover:bg-rose-200">
+              <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+            </button>
+          </div>
+
+          <!-- TAB 1: EDIT RATES & SERVICES -->
+          <div id="servicesTab" class="space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3 justify-between">
+              <input type="text" id="adminServiceFilter" oninput="renderAdminEditor()" placeholder="Filter category to edit rates or services..." class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm flex-1 outline-none" />
+              <button onclick="resetDefaultData()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                Reset to Original Defaults
+              </button>
+            </div>
+            <div id="adminCategoriesEditor" class="max-h-96 overflow-y-auto custom-scroll space-y-3 pr-1"></div>
+          </div>
+
+          <!-- TAB 2: ADD NEW SERVICE OR CATEGORY -->
+          <div id="addNewTab" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Add Service to Existing Category -->
+            <form onsubmit="adminAddServiceToCategory(event)" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+              <h4 class="font-extrabold text-slate-900 text-sm">Add New Service to Existing Category</h4>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Select Category</label>
+                <select id="adminTargetCategorySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">New Service Name</label>
+                <input type="text" id="adminNewServiceName" required placeholder="e.g., Split AC Jet Pump Servicing" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">
+                + Add Service
+              </button>
+            </form>
+
+            <!-- Create Brand New Category -->
+            <form onsubmit="adminAddNewCategory(event)" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+              <h4 class="font-extrabold text-slate-900 text-sm">Create New Service Category</h4>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Category Title</label>
+                <input type="text" id="adminNewCatTitle" required placeholder="e.g., 40. INTERIOR DESIGN SERVICES" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Starting Rate / Price Label</label>
+                <input type="text" id="adminNewCatRate" required placeholder="e.g., ₹499 onwards" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Services (Comma separated)</label>
+                <input type="text" id="adminNewCatItems" required placeholder="Modular kitchen design, False ceiling, Consultation" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
+                + Create Category
+              </button>
+            </form>
+          </div>
+
+          <!-- TAB 3: UPDATE BANNER IMAGES -->
+          <div id="imagesTab" class="hidden space-y-4">
+            <p class="text-xs text-slate-600">Paste new image URLs below to customize the Hero Banner and Technician showcase photo.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Hero Background Image URL</label>
+                <input type="url" id="adminHeroBgInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Hero Technician Feature Image URL</label>
+                <input type="url" id="adminHeroTechInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+            </div>
+            <button onclick="saveCustomImages()" class="px-6 py-2.5 rounded-xl bg-[#0B132B] text-amber-400 font-bold text-xs">
+              Save &amp; Apply Images
+            </button>
+          </div>
+
+          <!-- TAB 3B: GOOGLE APPS SCRIPT WEB APP CONFIGURATION & CODE -->
+          <div id="appsScriptTab" class="hidden space-y-4">
+            <div class="bg-white text-black border-2 border-black rounded-2xl p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-300 pb-3">
+                <div>
+                  <h4 class="font-black text-sm uppercase tracking-wide text-black">Google Apps Script Web App URL</h4>
+                  <p class="text-xs text-neutral-700">Sends booking notifications to <strong>sarveshrajshahi18@gmail.com</strong> and logs rows to Google Sheets.</p>
+                </div>
+                <span class="text-[11px] font-mono font-bold px-2.5 py-1 border border-black bg-neutral-100 text-black rounded-lg">
+                  POST (JSON + Form Fallback)
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-extrabold uppercase text-black">Deployed Apps Script Web App URL</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    id="adminAppsScriptUrlInput"
+                    placeholder="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-black bg-white text-black font-mono text-xs outline-none"
+                  />
+                  <button type="button" onclick="saveAppsScriptConfig()" class="px-4 py-2.5 rounded-xl bg-black text-white hover:bg-neutral-800 font-extrabold text-xs uppercase whitespace-nowrap">
+                    Save URL
+                  </button>
+                  <button type="button" onclick="resetAppsScriptConfig()" class="px-4 py-2.5 rounded-xl bg-neutral-200 text-black hover:bg-neutral-300 font-extrabold text-xs uppercase whitespace-nowrap">
+                    Reset Default
+                  </button>
+                  <button type="button" onclick="testAppsScriptWebhook()" id="testAppsScriptBtn" class="px-4 py-2.5 rounded-xl bg-white text-black border-2 border-black hover:bg-neutral-100 font-extrabold text-xs uppercase whitespace-nowrap">
+                    Test Connection
+                  </button>
+                </div>
+    // Google Apps Script Web App Configuration (Permanently Hardcoded Default)
+    const APPS_SCRIPT_STORAGE_KEY = "srj_apps_script_url_v1";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqq7hZu0Nx-xcdqJo_EBW_uCvkn4PnYVuwWEfatXpaeXq_Fie353M-mUvCQKBP5EqF-A/exec";
+    let appsScriptWebAppUrl = DEFAULT_APPS_SCRIPT_URL;
+
+    function loadAppsScriptConfig() {
+      try {
+        const savedUrl = localStorage.getItem(APPS_SCRIPT_STORAGE_KEY);
+        appsScriptWebAppUrl = (savedUrl && savedUrl.trim()) ? savedUrl.trim() : DEFAULT_APPS_SCRIPT_URL;
+      } catch (e) {
+        appsScriptWebAppUrl = DEFAULT_APPS_SCRIPT_URL;
+      }
+    }
+
+    function saveAppsScriptConfig() {
+      const inputEl = document.getElementById("adminAppsScriptUrlInput");
+      const url = (inputEl ? inputEl.value : "").trim();
+      if (!url) {
+        appsScriptWebAppUrl = DEFAULT_APPS_SCRIPT_URL;
+        if (inputEl) inputEl.value = DEFAULT_APPS_SCRIPT_URL;
+        try {
+          localStorage.removeItem(APPS_SCRIPT_STORAGE_KEY);
+        } catch (e) {}
+        showToast("Restored default hardcoded Google Apps Script Web App URL!", "info");
+        return;
+      }
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/.+/i.test(url)) {
+        showToast("Please enter a valid Google Apps Script Web App URL (https://script.google.com/macros/s/...).", "error");
+        return;
+      }
+      appsScriptWebAppUrl = url;
+      try {
+        localStorage.setItem(APPS_SCRIPT_STORAGE_KEY, appsScriptWebAppUrl);
+      } catch (e) {
+        console.error("Failed to save Apps Script URL:", e);
+      }
+      showToast("Google Apps Script Web App URL saved!", "success");
+    }
+
+    function resetAppsScriptConfig() {
+      appsScriptWebAppUrl = DEFAULT_APPS_SCRIPT_URL;
+      const inputEl = document.getElementById("adminAppsScriptUrlInput");
+      if (inputEl) inputEl.value = DEFAULT_APPS_SCRIPT_URL;
+      try {
+        localStorage.removeItem(APPS_SCRIPT_STORAGE_KEY);
+      } catch (e) {}
+      showToast("Reset to default hardcoded Web App URL!", "success");
+    }
+
+    var recipient = payload.to_email || "sarveshrajshahi18@gmail.com";
+    var bookingId = payload.booking_id || ("SRJ-" + Date.now());
+    var customerName = payload.customer_name || "";
+    var phone = payload.phone || "";
+    var altPhone = payload.alt_phone || "";
+    var address = payload.address || "";
+    var services = payload.services || "";
+    var note = payload.note || "None";
+    var bookedAt = payload.booked_at || new Date().toLocaleString("en-IN");
+
+    // 1. Log booking into active spreadsheet (or create one if bound)
+    try {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      if (ss) {
+        var sheet = ss.getSheetByName("Bookings") || ss.insertSheet("Bookings");
+        if (sheet.getLastRow() === 0) {
+          sheet.appendRow(["Timestamp", "Booking ID", "Customer Name", "Primary Phone", "Alternate Phone", "Address", "Services", "Note"]);
+        }
+        sheet.appendRow([bookedAt, bookingId, customerName, phone, altPhone, address, services, note]);
+      }
+    } catch (sheetErr) {
+      // Ignore sheet errors if script is standalone without a bound sheet
+    }
+
+    // 2. Send email notification to sarveshrajshahi18@gmail.com
+    var subject = "New Booking [" + bookingId + "] - " + customerName + " | SRJ Home Essentials";
+    var body =
+      "New Booking — SRJ HOME ESSENTIALS\n" +
+      "----------------------------------------\n" +
+      "Booking ID: " + bookingId + "\n" +
+      "Customer Name: " + customerName + "\n" +
+      "Primary Contact: " + phone + "\n" +
+      "Alternate Contact: " + altPhone + "\n" +
+      "Address: " + address + "\n" +
+      "Services: " + services + "\n" +
+      "Note: " + note + "\n" +
+      "Booked On: " + bookedAt;
+
+    MailApp.sendEmail({
+      to: recipient,
+      subject: subject,
+      body: body
+    });
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ok", bookingId: bookingId }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: CUSTOMER BOOKINGS LOG -->
+          <div id="bookingsTab" class="hidden space-y-3">
+            <div id="adminBookingsList" class="max-h-96 overflow-y-auto custom-scroll space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & COMPLETE 39-CATEGORY DATA                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // Owner Configuration
+    const OWNER_PHONE = "9050568087";
+    const OWNER_WHATSAPP = "919050568087";
+    const OWNER_EMAIL = "sarveshrajshahi18@gmail.com";
+    const ADMIN_PASS = "Sarvesh@2005";
+
+    // Google Apps Script Web App Configuration
+    const APPS_SCRIPT_STORAGE_KEY = "srj_apps_script_url_v1";
+    const DEFAULT_APPS_SCRIPT_URL = "";
+    let appsScriptWebAppUrl = DEFAULT_APPS_SCRIPT_URL;
+
+    function loadAppsScriptConfig() {
+      try {
+        const savedUrl = localStorage.getItem(APPS_SCRIPT_STORAGE_KEY);
+        appsScriptWebAppUrl = (savedUrl || DEFAULT_APPS_SCRIPT_URL).trim();
+      } catch (e) {
+        appsScriptWebAppUrl = DEFAULT_APPS_SCRIPT_URL;
+      }
+    }
+
+    function saveAppsScriptConfig() {
+      const inputEl = document.getElementById("adminAppsScriptUrlInput");
+      const url = (inputEl ? inputEl.value : "").trim();
+      if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+/i.test(url)) {
+        showToast("Please enter a valid Google Apps Script Web App URL (https://script.google.com/macros/s/...).", "error");
+        return;
+      }
+      appsScriptWebAppUrl = url;
+      try {
+        localStorage.setItem(APPS_SCRIPT_STORAGE_KEY, appsScriptWebAppUrl);
+      } catch (e) {
+        console.error("Failed to save Apps Script URL:", e);
+      }
+      showToast(appsScriptWebAppUrl ? "Google Apps Script Web App URL saved!" : "Google Apps Script URL cleared.", "success");
+    }
+
+    function copyAppsScriptCode() {
+      const codeEl = document.getElementById("appsScriptCodeBlock");
+      if (!codeEl) return;
+      const text = codeEl.textContent || "";
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "absolute";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Google Apps Script code copied to clipboard!", "success");
+      } catch (err) {
+        showToast("Could not copy automatically. Please select and copy manually.", "error");
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+
+    async function postBookingToAppsScript(payload) {
+      const targetUrl = (appsScriptWebAppUrl || "").trim();
+      if (!targetUrl) {
+        return { configured: false, ok: false, message: "Apps Script URL not configured." };
+      }
+
+      // Primary attempt: standard fetch POST with JSON body
+      try {
+        const response = await fetch(targetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (response.ok) {
+          let parsed = null;
+          try {
+            parsed = await response.json();
+          } catch (_) {
+            parsed = null;
+          }
+          if (parsed && parsed.status === "error") {
+            return { configured: true, ok: false, message: parsed.message || "Apps Script returned an error." };
+          }
+          return { configured: true, ok: true, mode: "json" };
+        }
+      } catch (jsonErr) {
+        // Google Apps Script often triggers CORS restrictions on direct JSON reads; fallback to form/no-cors POST
+      }
+
+      // Fallback attempt: URLSearchParams / no-cors POST so Apps Script doPost still receives data cleanly
+      try {
+        const formBody = new URLSearchParams();
+        Object.keys(payload).forEach((key) => {
+          formBody.append(key, payload[key] == null ? "" : String(payload[key]));
+        });
+        await fetch(targetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: formBody.toString()
+        });
+        return { configured: true, ok: true, mode: "form-no-cors" };
+      } catch (fallbackErr) {
+        console.error("Apps Script POST error:", fallbackErr);
+        return { configured: true, ok: false, message: fallbackErr.message || "Network error sending to Apps Script." };
+      }
+    }
+
+    async function testAppsScriptWebhook() {
+      const inputEl = document.getElementById("adminAppsScriptUrlInput");
+      const resultEl = document.getElementById("appsScriptTestResult");
+      const btnEl = document.getElementById("testAppsScriptBtn");
+      const candidateUrl = (inputEl ? inputEl.value : appsScriptWebAppUrl).trim();
+
+      if (!candidateUrl) {
+        showToast("Enter a Google Apps Script Web App URL first.", "error");
+        return;
+      }
+
+      appsScriptWebAppUrl = candidateUrl;
+      try {
+        localStorage.setItem(APPS_SCRIPT_STORAGE_KEY, appsScriptWebAppUrl);
+      } catch (_) {}
+
+      if (btnEl) btnEl.disabled = true;
+      if (resultEl) resultEl.textContent = "Sending test payload to Google Apps Script Web App...";
+
+      const testPayload = {
+        to_email: OWNER_EMAIL,
+        booking_id: `SRJ-TEST-${Math.floor(1000 + Math.random() * 9000)}`,
+        customer_name: "Test Customer (Admin Check)",
+        phone: OWNER_PHONE,
+        alt_phone: OWNER_PHONE,
+        address: "Sector 14, Gurugram, Haryana",
+        services: "Home cleaning: Home cleaning",
+        note: "Webhook connectivity test from SRJ Admin Panel",
+        booked_at: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+      };
+
+      const res = await postBookingToAppsScript(testPayload);
+      if (btnEl) btnEl.disabled = false;
+
+      if (res.ok) {
+        if (resultEl) resultEl.textContent = `Test payload dispatched (${res.mode}). Check ${OWNER_EMAIL} and your Google Sheet.`;
+        showToast("Test payload sent to Google Apps Script!", "success");
+      } else {
+        if (resultEl) resultEl.textContent = `Test failed: ${res.message}`;
+        showToast("Test failed. Check Web App URL and deployment permissions.", "error");
+      }
+    }
+
+    // Colorful Palette Accents for Cards
+    const CARD_THEMES = [
+      { badge: "bg-amber-100 text-amber-800", iconBg: "bg-amber-500 text-slate-950", border: "hover:border-amber-400" },
+      { badge: "bg-teal-100 text-teal-800", iconBg: "bg-teal-600 text-white", border: "hover:border-teal-400" },
+      { badge: "bg-sky-100 text-sky-800", iconBg: "bg-sky-600 text-white", border: "hover:border-sky-400" },
+      { badge: "bg-emerald-100 text-emerald-800", iconBg: "bg-emerald-600 text-white", border: "hover:border-emerald-400" },
+      { badge: "bg-indigo-100 text-indigo-800", iconBg: "bg-indigo-600 text-white", border: "hover:border-indigo-400" },
+      { badge: "bg-rose-100 text-rose-800", iconBg: "bg-rose-600 text-white", border: "hover:border-rose-400" }
+    ];
+
+    // Complete 39 Service Categories Data
+    const DEFAULT_CATEGORIES = [
+      {
+        id: "cat-1",
+        num: 1,
+        title: "HOME CLEANING SERVICES",
+        icon: "fa-broom",
+        rate: "₹299 onwards",
+        services: ["Home cleaning", "Bathroom cleaning", "Kitchen cleaning", "Sofa cleaning", "Carpet cleaning", "Floor cleaning", "Water tank cleaning", "Window cleaning"]
+      },
+      {
+        id: "cat-2",
+        num: 2,
+        title: "MEDICINE DELIVERY SERVICE",
+        icon: "fa-pills",
+        rate: "Fast Delivery",
+        notice: "Customer Notice: Medicines are delivered through verified and licensed chemists only. Prescription-based medicines will be supplied strictly against a valid doctor's prescription and subject to applicable regulations.",
+        services: ["Medicine Delivery with Verified Chemist", "Prescription Verification", "Prescription-Based Medicine Delivery"]
+      },
+      {
+        id: "cat-3",
+        num: 3,
+        title: "PLUMBING SERVICES",
+        icon: "fa-faucet-drip",
+        rate: "₹149 onwards",
+        services: ["Tap repair", "Pipe leakage repair", "Washbasin installation", "Toilet repair", "Shower installation", "Drain cleaning", "Water motor repair", "Bathroom fitting"]
+      },
+      {
+        id: "cat-4",
+        num: 4,
+        title: "ELECTRICAL SERVICES",
+        icon: "fa-bolt",
+        rate: "₹149 onwards",
+        services: ["Fan installation", "Light installation", "Switchboard repair", "Wiring repair", "MCB installation", "Inverter installation", "Geyser connection", "Electrical inspection"]
+      },
+      {
+        id: "cat-5",
+        num: 5,
+        title: "AC INSTALLATION & REPAIR",
+        icon: "fa-snowflake",
+        rate: "₹399 onwards",
+        services: ["AC installation", "AC uninstallation", "AC servicing", "AC gas filling", "AC repair", "AC filter cleaning", "AC water leakage repair", "AC shifting"]
+      },
+      {
+        id: "cat-6",
+        num: 6,
+        title: "HOME APPLIANCE REPAIR",
+        icon: "fa-plug-circle-check",
+        rate: "₹199 onwards",
+        services: ["Washing machine repair", "Refrigerator repair", "Microwave repair", "Geyser repair", "Water purifier repair", "Chimney repair", "Dishwasher repair", "Induction repair"]
+      },
+      {
+        id: "cat-7",
+        num: 7,
+        title: "CARPENTER SERVICES",
+        icon: "fa-hammer",
+        rate: "₹199 onwards",
+        services: ["Door repair", "Door lock installation", "Furniture repair", "Bed assembly", "Table assembly", "Wardrobe repair", "Curtain rod installation", "Kitchen cabinet repair"]
+      },
+      {
+        id: "cat-8",
+        num: 8,
+        title: "PAINTING & DECORATION",
+        icon: "fa-paint-roller",
+        rate: "₹499 onwards",
+        services: ["Home painting", "Wall painting", "Texture painting", "Wallpaper installation", "Wall putty", "Polish work", "Home decoration", "Ceiling painting"]
+      },
+      {
+        id: "cat-9",
+        num: 9,
+        title: "PEST CONTROL SERVICES",
+        icon: "fa-shield-virus",
+        rate: "₹499 onwards",
+        services: ["Cockroach control", "Termite control", "Mosquito control", "Bed bug control", "Rat control", "Ant control", "Lizard control", "General pest control"]
+      },
+      {
+        id: "cat-10",
+        num: 10,
+        title: "HOME SHIFTING & MOVING",
+        icon: "fa-truck-moving",
+        rate: "₹999 onwards",
+        services: ["Home shifting", "Office shifting", "Furniture shifting", "Packing services", "Unpacking services", "Loading services", "Unloading services", "Local goods transportation"]
+      },
+      {
+        id: "cat-11",
+        num: 11,
+        title: "DOMESTIC & FAMILY SUPPORT",
+        icon: "fa-hands-holding-child",
+        rate: "₹399 onwards",
+        services: ["Housemaid service", "Cook service", "Babysitter service", "Elderly care assistance", "Home attendant", "Patient attendant booking", "Housekeeping staff", "Part-time domestic help"]
+      },
+      {
+        id: "cat-12",
+        num: 12,
+        title: "BEAUTY & SALON AT HOME",
+        icon: "fa-spa",
+        rate: "₹299 onwards",
+        services: ["Haircut", "Hair styling", "Facial", "Cleanup", "Manicure", "Pedicure", "Waxing", "Makeup service"]
+      },
+      {
+        id: "cat-13",
+        num: 13,
+        title: "DRIVER & TRANSPORTATION SERVICES",
+        icon: "fa-car-side",
+        rate: "₹499 onwards",
+        services: ["Personal driver", "Temporary driver", "Monthly driver", "Outstation driver", "Airport pickup", "Airport drop", "Local cab booking", "Corporate driver"]
+      },
+      {
+        id: "cat-14",
+        num: 14,
+        title: "GARDENING & OUTDOOR SERVICES",
+        icon: "fa-seedling",
+        rate: "₹299 onwards",
+        services: ["Garden cleaning", "Plant maintenance", "Lawn mowing", "Tree trimming", "Plant watering", "Plant installation", "Terrace gardening", "Garden setup"]
+      },
+      {
+        id: "cat-15",
+        num: 15,
+        title: "DOCUMENTATION & GOVERNMENT ASSISTANCE",
+        icon: "fa-file-signature",
+        rate: "₹99 onwards",
+        services: ["Online form filling", "PAN card application assistance", "Passport application assistance", "Aadhaar update appointment assistance", "Voter ID application assistance", "Government scheme application assistance", "Certificate application assistance", "Document scanning"]
+      },
+      {
+        id: "cat-16",
+        num: 16,
+        title: "GROCERY & DAILY ESSENTIALS",
+        icon: "fa-basket-shopping",
+        rate: "Doorstep Delivery",
+        services: ["Grocery delivery", "Vegetable delivery", "Fruit delivery", "Milk delivery", "Bread delivery", "Dahi delivery", "Ghee delivery", "Paneer delivery"]
+      },
+      {
+        id: "cat-17",
+        num: 17,
+        title: "HOME INSTALLATION SERVICES",
+        icon: "fa-tv",
+        rate: "₹249 onwards",
+        services: ["TV installation", "Washing machine installation", "Refrigerator installation", "RO installation", "Geyser installation", "Chimney installation", "Curtain installation", "Wall shelf installation"]
+      },
+      {
+        id: "cat-18",
+        num: 18,
+        title: "LAUNDRY & DRY CLEANING",
+        icon: "fa-shirt",
+        rate: "₹99 onwards",
+        services: ["Clothes washing", "Clothes ironing", "Dry cleaning", "Blanket cleaning", "Curtain cleaning", "Shoe cleaning", "Sofa cover washing", "Laundry pickup and delivery"]
+      },
+      {
+        id: "cat-19",
+        num: 19,
+        title: "EVENT & PERSONAL ASSISTANCE",
+        icon: "fa-cake-candles",
+        rate: "₹799 onwards",
+        services: ["Birthday decoration", "Anniversary decoration", "Party arrangement", "Wedding assistance", "Event planning", "Flower decoration", "Balloon decoration", "Personal shopping assistance"]
+      },
+      {
+        id: "cat-20",
+        num: 20,
+        title: "PROFESSIONAL & BUSINESS ASSISTANCE",
+        icon: "fa-briefcase",
+        rate: "₹199 onwards",
+        services: ["Data entry", "Excel work", "Resume making", "Typing work", "Business documentation", "Accounting assistance", "Office administration assistance", "Business registration assistance"]
+      },
+      {
+        id: "cat-21",
+        num: 21,
+        title: "PET CARE SERVICES",
+        icon: "fa-paw",
+        rate: "₹299 onwards",
+        services: ["Pet grooming", "Pet sitting", "Dog walking", "Pet boarding", "Aquarium cleaning", "Bird cage cleaning"]
+      },
+      {
+        id: "cat-22",
+        num: 22,
+        title: "TRAVEL & BOOKING ASSISTANCE",
+        icon: "fa-plane-departure",
+        rate: "Best Fares",
+        services: ["Car rental", "Self-drive car rental", "Bike rental", "Taxi booking", "Travel booking", "Hotel booking", "Train ticket assistance", "Flight ticket assistance", "Bus ticket assistance", "Tour package booking", "Tourist guide"]
+      },
+      {
+        id: "cat-23",
+        num: 23,
+        title: "PHOTOGRAPHY & VIDEO SERVICES",
+        icon: "fa-camera-retro",
+        rate: "₹299 onwards",
+        services: ["Passport photo service", "Home photography", "Product photography", "Video editing", "Photo editing", "Video shooting", "Live streaming assistance"]
+      },
+      {
+        id: "cat-24",
+        num: 24,
+        title: "DELIVERY & COURIER SERVICES",
+        icon: "fa-box-open",
+        rate: "₹99 onwards",
+        services: ["Birthday cake delivery", "Flower delivery", "Gift delivery", "Courier booking", "Parcel pickup", "Document delivery"]
+      },
+      {
+        id: "cat-25",
+        num: 25,
+        title: "MOBILE, LAPTOP & COMPUTER REPAIR",
+        icon: "fa-laptop-medical",
+        rate: "₹199 onwards",
+        services: ["Key duplication", "Shoe repair", "Bag repair", "Watch repair", "Mobile repair", "Laptop repair", "Computer repair", "Printer repair", "Data recovery", "Software installation", "Laptop cleaning", "Computer accessories installation"]
+      },
+      {
+        id: "cat-26",
+        num: 26,
+        title: "CCTV, WI-FI & SMART HOME SERVICES",
+        icon: "fa-video",
+        rate: "₹299 onwards",
+        services: ["CCTV maintenance", "Network troubleshooting", "Home Wi-Fi support", "Smart TV setup", "Gaming console repair", "Home security consultation"]
+      },
+      {
+        id: "cat-27",
+        num: 27,
+        title: "FIRE SAFETY & SECURITY SERVICES",
+        icon: "fa-fire-extinguisher",
+        rate: "₹499 onwards",
+        services: ["Fire safety equipment maintenance", "Fire extinguisher inspection", "Security guard booking", "Event security"]
+      },
+      {
+        id: "cat-28",
+        num: 28,
+        title: "WATER TANK, PUMP & POOL MAINTENANCE",
+        icon: "fa-water",
+        rate: "₹399 onwards",
+        services: ["Water softener service", "Swimming pool cleaning", "Swimming pool maintenance", "Water pump installation", "Water pump maintenance", "Borewell maintenance", "Septic tank cleaning", "Drainage maintenance"]
+      },
+      {
+        id: "cat-29",
+        num: 29,
+        title: "SOLAR PANEL & INVERTER SERVICES",
+        icon: "fa-solar-panel",
+        rate: "₹399 onwards",
+        services: ["Solar panel cleaning", "Solar system maintenance", "Generator maintenance", "Inverter battery replacement", "Rainwater harvesting maintenance"]
+      },
+      {
+        id: "cat-30",
+        num: 30,
+        title: "BUILDING & SOCIETY MAINTENANCE",
+        icon: "fa-building",
+        rate: "Custom Quote",
+        services: ["Roof cleaning", "Roof waterproofing", "Building maintenance", "Society maintenance", "Apartment maintenance", "PG maintenance", "Hostel maintenance"]
+      },
+      {
+        id: "cat-31",
+        num: 31,
+        title: "COMMERCIAL & OFFICE SERVICES",
+        icon: "fa-city",
+        rate: "Custom Quote",
+        services: ["Office maintenance", "Commercial cleaning", "Warehouse cleaning", "Shop cleaning", "Restaurant cleaning", "Kitchen equipment maintenance", "Commercial pest control"]
+      },
+      {
+        id: "cat-32",
+        num: 32,
+        title: "EVENT STAFF & CATERING SUPPORT",
+        icon: "fa-utensils",
+        rate: "₹599 onwards",
+        services: ["Event staff booking", "Waiter booking", "Catering staff booking", "Temporary office staff"]
+      },
+      {
+        id: "cat-33",
+        num: 33,
+        title: "DIGITAL, DESIGN & ONLINE SERVICES",
+        icon: "fa-pen-nib",
+        rate: "₹199 onwards",
+        services: ["Online typing work", "Translation services", "Content writing", "Social media promotion", "Logo designing"]
+      },
+      {
+        id: "cat-34",
+        num: 34,
+        title: "PRINTING & STATIONERY SERVICES",
+        icon: "fa-print",
+        rate: "₹99 onwards",
+        services: ["Printing and binding", "Lamination", "Spiral binding", "Bulk photocopy", "Office stationery supply", "Corporate gift supply", "Office pantry supply"]
+      },
+      {
+        id: "cat-35",
+        num: 35,
+        title: "WASTE & SCRAP COLLECTION",
+        icon: "fa-recycle",
+        rate: "Doorstep Pickup",
+        services: ["Drinking water supply", "Water can delivery", "Waste collection assistance", "Scrap collection"]
+      },
+      {
+        id: "cat-36",
+        num: 36,
+        title: "HOME & PROPERTY MANAGEMENT",
+        icon: "fa-key",
+        rate: "₹499 onwards",
+        services: ["Property inspection", "Rental property management", "Tenant verification assistance", "House key management"]
+      },
+      {
+        id: "cat-37",
+        num: 37,
+        title: "AUTOMOBILE & VEHICLE SERVICES",
+        icon: "fa-car-wash",
+        rate: "₹199 onwards",
+        services: ["Car washing at home", "Bike washing at home", "Car interior cleaning", "Car battery jump-start assistance"]
+      },
+      {
+        id: "cat-38",
+        num: 38,
+        title: "HOME & PERSONAL CONVENIENCE",
+        icon: "fa-concierge-bell",
+        rate: "₹99 onwards",
+        services: ["Shoe polishing", "Home key pickup and delivery", "Queue standing assistance", "Personal shopping and delivery"]
+      },
+      {
+        id: "cat-39",
+        num: 39,
+        title: "BUSINESS & COMMERCIAL SUPPLY",
+        icon: "fa-boxes-stacked",
+        rate: "Wholesale Rates",
+        services: ["Restaurant raw material supply", "Hotel grocery supply", "Corporate bulk grocery supply", "Packaging material supply"]
+      }
+    ];
+
+    // State Management
+    let categoriesData = [];
+    let selectedServices = new Set();
+    let isAdminLoggedIn = false;
+
+    // Load saved data from localStorage safely
+    function loadAppState() {
+      try {
+        const savedCats = localStorage.getItem("srj_categories_v1");
+        categoriesData = savedCats ? JSON.parse(savedCats) : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+        const savedBg = localStorage.getItem("srj_hero_bg");
+        const savedTech = localStorage.getItem("srj_hero_tech");
+        if (savedBg) document.getElementById("heroBgImage").src = savedBg;
+        if (savedTech) document.getElementById("heroTechnicianImage").src = savedTech;
+      } catch (e) {
+        categoriesData = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      }
+    }
+
+    function saveCategoriesState() {
+      try {
+        localStorage.setItem("srj_categories_v1", JSON.stringify(categoriesData));
+      } catch (e) {
+        console.error("Storage save failed", e);
+      }
+    }
+
+    // Toast Notification Utility (Replaces alert)
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-rose-600 text-white border-rose-400"
+        : type === "info"
+        ? "bg-slate-900 text-amber-300 border-amber-400"
+        : "bg-emerald-600 text-white border-emerald-400";
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300 ${colors}`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4000);
+    }
+
+    // Populate Category Dropdown Filter
+    function populateCategoryDropdown() {
+      const select = document.getElementById("categoryDropdownFilter");
+      const currentVal = select.value;
+      select.innerHTML = `<option value="ALL">All ${categoriesData.length} Categories</option>`;
+      categoriesData.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = `${cat.num}. ${cat.title}`;
+        select.appendChild(opt);
+      });
+      if ([...select.options].some(o => o.value === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    // Render Main 39 Categories Explorer Grid
+    function renderServiceGrid() {
+      const container = document.getElementById("servicesGridContainer");
+      const searchQuery = document.getElementById("mainServiceSearch").value.trim().toLowerCase();
+      const selectedCatFilter = document.getElementById("categoryDropdownFilter").value;
+      const clearBtn = document.getElementById("clearSearchBtn");
+
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      let filteredCategories = categoriesData.filter(cat => {
+        if (selectedCatFilter !== "ALL" && cat.id !== selectedCatFilter) return false;
+        if (!searchQuery) return true;
+        const matchTitle = cat.title.toLowerCase().includes(searchQuery);
+        const matchService = cat.services.some(s => s.toLowerCase().includes(searchQuery));
+        return matchTitle || matchService;
+      });
+
+      document.getElementById("serviceResultCounter").textContent =
+        `Showing ${filteredCategories.length} of ${categoriesData.length} categories`;
+
+      if (filteredCategories.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-magnifying-glass text-4xl text-slate-300 mb-3"></i>
+            <h3 class="text-lg font-extrabold text-slate-800">No matching service found</h3>
+            <p class="text-sm text-slate-500 mt-1">Try searching another keyword or call us directly at 9050568087.</p>
+            <button onclick="clearMainSearch()" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Show All Services</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredCategories.map((cat, idx) => {
+        const theme = CARD_THEMES[idx % CARD_THEMES.length];
+        const matchingServices = searchQuery
+          ? cat.services.filter(s => s.toLowerCase().includes(searchQuery) || cat.title.toLowerCase().includes(searchQuery))
+          : cat.services;
+
+        const noticeHtml = cat.notice
+          ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] leading-relaxed text-amber-950 font-medium">
+               <i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i> ${cat.notice}
+             </div>`
+          : "";
+
+        const servicePillsHtml = matchingServices.map(srv => {
+          const fullKey = `${cat.title}: ${srv}`;
+          const isSelected = selectedServices.has(fullKey);
+          return `
+            <button
+              type="button"
+              onclick="toggleServiceAndBook('${escapeQuotes(cat.title)}', '${escapeQuotes(srv)}')"
+              class="text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-between gap-1.5 border ${
+                isSelected
+                  ? "bg-amber-500 text-slate-950 border-amber-600 font-bold"
+                  : "bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-slate-900 border-slate-200/80"
+              }"
+            >
+              <span><i class="fa-solid fa-check text-[10px] mr-1 ${isSelected ? 'text-slate-950' : 'text-teal-600'}"></i>${srv}</span>
+              <i class="fa-solid fa-plus text-[10px] opacity-60"></i>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 ${theme.border} shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between p-5">
+            <div>
+              <!-- Card Top Header -->
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl ${theme.iconBg} flex items-center justify-center text-lg shadow-sm shrink-0">
+                    <i class="fa-solid ${cat.icon || 'fa-screwdriver-wrench'}"></i>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-extrabold text-slate-400">CATEGORY #${cat.num}</span>
+                    <h3 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${cat.title}</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full ${theme.badge} text-[11px] font-extrabold whitespace-nowrap">
+                  ${cat.rate}
+                </span>
+              </div>
+
+              <!-- Services List -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-3">
+                ${servicePillsHtml}
+              </div>
+
+              ${noticeHtml}
+            </div>
+
+            <!-- Card Footer Action -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button
+                onclick="quickBookCategory('${cat.id}')"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-[#0B132B] hover:bg-amber-500 text-white hover:text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5"
+              >
+                <i class="fa-solid fa-calendar-plus"></i>
+                <span>Book This Service</span>
+              </button>
+              <a
+                href="tel:+919050568087"
+                class="py-2.5 px-3 rounded-xl bg-teal-50 hover:bg-teal-600 text-teal-700 hover:text-white border border-teal-200 text-xs font-bold transition"
+                title="Call Now"
+              >
+                <i class="fa-solid fa-phone"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function clearMainSearch() {
+      document.getElementById("mainServiceSearch").value = "";
+      document.getElementById("categoryDropdownFilter").value = "ALL";
+      renderServiceGrid();
+    }
+
+    function focusServiceSearch() {
+      const section = document.getElementById("services-explorer");
+      section.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        document.getElementById("mainServiceSearch").focus();
+      }, 450);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    // =====================================================================
+    // BOOKING MODAL & INTERACTIVE SERVICE SELECTION LOGIC
+    // =====================================================================
+    function openBookingModal() {
+      document.getElementById("bookingFormView").classList.remove("hidden");
+      document.getElementById("bookingSuccessView").classList.add("hidden");
+      document.getElementById("bookingModal").classList.remove("hidden");
+      renderModalServiceList();
+      updateSelectedChips();
+    }
+
+    function closeBookingModal() {
+      document.getElementById("bookingModal").classList.add("hidden");
+    }
+
+    function resetAndCloseBooking() {
+      selectedServices.clear();
+      document.getElementById("customerBookingForm").reset();
+      updateSelectedChips();
+      renderServiceGrid();
+      closeBookingModal();
+    }
+
+    function quickBookCategory(catId) {
+      const cat = categoriesData.find(c => c.id === catId);
+      if (cat && cat.services.length > 0) {
+        selectedServices.add(`${cat.title}: ${cat.services[0]}`);
+      }
+      openBookingModal();
+    }
+
+    function toggleServiceAndBook(catTitle, srvName) {
+      const key = `${catTitle}: ${srvName}`;
+      if (selectedServices.has(key)) {
+        selectedServices.delete(key);
+      } else {
+        selectedServices.add(key);
+      }
+      renderServiceGrid();
+      openBookingModal();
+    }
+
+    function toggleServiceSelection(key) {
+      if (selectedServices.has(key)) {
+        selectedServices.delete(key);
+      } else {
+        selectedServices.add(key);
+      }
+      updateSelectedChips();
+      renderModalServiceList();
+      renderServiceGrid();
+    }
+
+    function updateSelectedChips() {
+      const badge = document.getElementById("selectedCountBadge");
+      const chipsContainer = document.getElementById("selectedServicesChips");
+      badge.textContent = `${selectedServices.size} Service${selectedServices.size === 1 ? '' : 's'} Selected`;
+
+      if (selectedServices.size === 0) {
+        chipsContainer.innerHTML = `<span class="text-xs text-slate-400 italic">No services selected yet. Tick checkboxes below to select one or more services.</span>`;
+        return;
+      }
+
+      chipsContainer.innerHTML = Array.from(selectedServices).map(item => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm">
+          <span>${item}</span>
+          <button type="button" onclick="toggleServiceSelection('${escapeQuotes(item)}')" class="hover:text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>
+      `).join("");
+    }
+
+    function renderModalServiceList() {
+      const listContainer = document.getElementById("modalServiceList");
+      const query = document.getElementById("modalServiceSearch").value.trim().toLowerCase();
+
+      const filtered = categoriesData.filter(cat => {
+        if (!query) return true;
+        return cat.title.toLowerCase().includes(query) || cat.services.some(s => s.toLowerCase().includes(query));
+      });
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<p class="text-xs text-center text-slate-500 py-4">No matching service found for "${query}".</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map(cat => {
+        const servicesToShow = query
+          ? cat.services.filter(s => s.toLowerCase().includes(query) || cat.title.toLowerCase().includes(query))
+          : cat.services;
+
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-black text-slate-900">${cat.num}. ${cat.title}</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${cat.rate}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${servicesToShow.map(srv => {
+                const key = `${cat.title}: ${srv}`;
+                const checked = selectedServices.has(key);
+                return `
+                  <label class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer text-xs transition ${
+                    checked ? "bg-amber-50 border-amber-400 font-bold text-slate-900" : "bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-slate-100"
+                  }">
+                    <input
+                      type="checkbox"
+                      ${checked ? "checked" : ""}
+                      onchange="toggleServiceSelection('${escapeQuotes(key)}')"
+                      class="rounded text-amber-500 focus:ring-amber-500"
+                    />
+                    <span>${srv}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Live GPS Location Detection for Customer Address
+    function detectLiveLocation() {
+      const addrInput = document.getElementById("custAddress");
+      const gpsBtn = document.getElementById("gpsBtn");
+
+      if (!navigator.geolocation) {
+        showToast("Geolocation is not supported by your browser. Please type your address.", "error");
+        return;
+      }
+
+      gpsBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Detecting GPS...</span>`;
+      gpsBtn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude.toFixed(5);
+          const lng = position.coords.longitude.toFixed(5);
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+            const data = await res.json();
+            if (data && data.display_name) {
+              addrInput.value = data.display_name;
+            } else {
+              addrInput.value = `Live GPS Location (${lat}, ${lng}) - Gurugram / Manesar`;
+            }
+            showToast("Live location fetched successfully!", "success");
+          } catch (err) {
+            addrInput.value = `Live GPS Location (${lat}, ${lng}) - Gurugram / Manesar`;
+            showToast("GPS coordinates captured!", "success");
+          } finally {
+            gpsBtn.innerHTML = `<i class="fa-solid fa-location-crosshairs"></i> <span>Use Live Location</span>`;
+            gpsBtn.disabled = false;
+          }
+        },
+        () => {
+          showToast("Location permission denied. Please enter your Gurugram/Manesar address manually.", "error");
+          gpsBtn.innerHTML = `<i class="fa-solid fa-location-crosshairs"></i> <span>Use Live Location</span>`;
+          gpsBtn.disabled = false;
+        },
+        { timeout: 10000 }
+      );
+    }
+
+    // Final Booking Submission Handler
+    async function handleBookingSubmit(event) {
+      event.preventDefault();
+
+      if (selectedServices.size === 0) {
+        showToast("Please select at least one service before submitting!", "error");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const phone1 = document.getElementById("custPhone1").value.trim();
+      const phone2 = document.getElementById("custPhone2").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+
+      if (!/^\d{10}$/.test(phone1) || !/^\d{10}$/.test(phone2)) {
+        showToast("Both Personal & Alternate Contact Numbers must be valid 10-digit numbers.", "error");
+        return;
+      }
+
+      // Generate Unique Booking ID
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const bookingId = `SRJ-2026-${randomDigits}`;
+      const servicesArray = Array.from(selectedServices);
+      const servicesText = servicesArray.join(", ");
+      const timestamp = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+
+      // Save Booking to LocalStorage for Owner Admin Log
+      const bookingRecord = {
+        bookingId,
+        name,
+        address,
+        phone1,
+        phone2,
+        note,
+        services: servicesArray,
+        timestamp
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem("srj_bookings_v1") || "[]");
+        existing.unshift(bookingRecord);
+        localStorage.setItem("srj_bookings_v1", JSON.stringify(existing));
+      } catch (e) {
+        console.error(e);
+      }
+
+      // Populate Receipt UI
+      document.getElementById("receiptBookingId").textContent = bookingId;
+      document.getElementById("receiptName").textContent = name;
+      document.getElementById("receiptPhones").textContent = `${phone1} / ${phone2}`;
+      document.getElementById("receiptAddress").textContent = address;
+      document.getElementById("receiptServices").innerHTML = servicesArray.map(s => `
+        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800">${s}</span>
+      `).join("");
+
+      // Prepare Formatted WhatsApp & Email Payloads
+      const messageBody =
+        `*NEW BOOKING — SRJ HOME ESSENTIALS*\n` +
+        `Booking ID: *${bookingId}*\n` +
+        `Customer Name: ${name}\n` +
+        `Primary Contact: ${phone1}\n` +
+        `Alternate Contact: ${phone2}\n` +
+        `Address: ${address}\n` +
+        `Services Booked:\n- ${servicesArray.join("\n- ")}\n` +
+        (note ? `Note: ${note}\n` : "") +
+        `Booked On: ${timestamp}`;
+
+      const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(messageBody)}`;
+      const mailSubject = `New Service Booking [${bookingId}] - ${name}`;
+      const mailUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(messageBody)}`;
+
+      document.getElementById("receiptWhatsappLink").href = waUrl;
+      document.getElementById("receiptEmailLink").href = mailUrl;
+
+      // Switch to Confirmation Screen
+      document.getElementById("bookingFormView").classList.add("hidden");
+      document.getElementById("bookingSuccessView").classList.remove("hidden");
+
+      // Trigger Google Apps Script Web App Notification & Logging
+      const statusEl = document.getElementById("emailDispatchStatus");
+      const scriptPayload = {
+        to_email: OWNER_EMAIL,
+        booking_id: bookingId,
+        customer_name: name,
+        phone: phone1,
+        alt_phone: phone2,
+        address: address,
+        services: servicesText,
+        note: note || "None",
+        booked_at: timestamp
+      };
+
+      if (!appsScriptWebAppUrl) {
+        statusEl.className = "max-w-xl mx-auto text-xs rounded-xl px-4 py-2.5 border-2 border-black bg-neutral-100 text-black font-semibold";
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1.5"></i> Google Apps Script Web App URL is not set yet. Open <strong>Admin Panel &rarr; Google Apps Script Web App</strong> to paste &amp; save your deployed URL so bookings email <strong>${OWNER_EMAIL}</strong> automatically.`;
+      } else {
+        statusEl.className = "max-w-xl mx-auto text-xs rounded-xl px-4 py-2.5 border-2 border-black bg-white text-black font-semibold";
+        statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Sending booking to Google Apps Script Web App for <strong>${OWNER_EMAIL}</strong>...`;
+
+        const scriptRes = await postBookingToAppsScript(scriptPayload);
+        if (scriptRes.ok) {
+          statusEl.className = "max-w-xl mx-auto text-xs rounded-xl px-4 py-2.5 border-2 border-black bg-neutral-100 text-black font-semibold";
+          statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> Booking logged &amp; email notification dispatched via Google Apps Script to <strong>${OWNER_EMAIL}</strong>.`;
+        } else {
+          statusEl.className = "max-w-xl mx-auto text-xs rounded-xl px-4 py-2.5 border-2 border-black bg-white text-black font-semibold";
+          statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Apps Script request had an issue (${scriptRes.message}). You can also use "Send Copy via Email" or "Let’s chat on WhatsApp!" below.`;
+        }
+      }
+
+      showToast(`Booking Confirmed! ID: ${bookingId}`, "success");
+
+      // Automatically trigger WhatsApp window so owner receives details immediately
+      setTimeout(() => {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }, 600);
+    }
+
+    // =====================================================================
+    // ADMIN OWNER LOGIN & LIVE MANAGEMENT DASHBOARD
+    // =====================================================================
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      if (isAdminLoggedIn) {
+        showAdminDashboard();
+      } else {
+        document.getElementById("adminLoginView").classList.remove("hidden");
+        document.getElementById("adminDashboardView").classList.add("hidden");
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPassInput").value;
+
+      if (email === OWNER_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        document.getElementById("adminBtnLabel").textContent = "Admin Panel";
+        showToast("Welcome back, SRJ! Admin Dashboard unlocked.", "success");
+        showAdminDashboard();
+      } else {
+        showToast("Invalid Admin Credentials. Please check email & password.", "error");
+      }
+    }
+
+    function toggleForgotPassword(show) {
+      const box = document.getElementById("forgotPasswordBox");
+      if (show) box.classList.remove("hidden");
+      else box.classList.add("hidden");
+    }
+
+    function triggerPasswordRecovery() {
+      const recEmail = document.getElementById("recoveryEmailInput").value.trim().toLowerCase();
+      if (recEmail === OWNER_EMAIL.toLowerCase()) {
+        const mailtoReset = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent("SRJ Admin Password Recovery")}&body=${encodeURIComponent("Password recovery requested for SRJ Home Essentials Admin Portal.")}`;
+        window.open(mailtoReset, "_blank");
+        showToast("Password recovery email triggered to registered owner address.", "info");
+      } else {
+        showToast("Entered email does not match registered owner account.", "error");
+      }
+    }
+
+    function adminLogout() {
+      isAdminLoggedIn = false;
+      document.getElementById("adminBtnLabel").textContent = "Admin Login";
+      document.getElementById("adminPassInput").value = "";
+      closeAdminModal();
+      showToast("Logged out of Admin Panel.", "info");
+    }
+
+    function showAdminDashboard() {
+      document.getElementById("adminLoginView").classList.add("hidden");
+      document.getElementById("adminDashboardView").classList.remove("hidden");
+      renderAdminEditor();
+      populateAdminCategorySelect();
+      renderAdminBookings();
+
+      document.getElementById("adminHeroBgInput").value = document.getElementById("heroBgImage").src;
+      document.getElementById("adminHeroTechInput").value = document.getElementById("heroTechnicianImage").src;
+      document.getElementById("adminAppsScriptUrlInput").value = appsScriptWebAppUrl || "";
+      document.getElementById("appsScriptTestResult").textContent = "";
+    }
+
+    function switchAdminTab(tabId) {
+      ["servicesTab", "addNewTab", "imagesTab", "appsScriptTab", "bookingsTab"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(tabId).classList.remove("hidden");
+
+      const btnMap = {
+        servicesTab: "tabBtnServices",
+        addNewTab: "tabBtnAdd",
+        imagesTab: "tabBtnImages",
+        appsScriptTab: "tabBtnAppsScript",
+        bookingsTab: "tabBtnBookings"
+      };
+      Object.values(btnMap).forEach(btnId => {
+        document.getElementById(btnId).className = "px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200";
+      });
+      document.getElementById(btnMap[tabId]).className = "px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs";
+    }
+
+    function renderAdminEditor() {
+      const container = document.getElementById("adminCategoriesEditor");
+      const query = document.getElementById("adminServiceFilter").value.trim().toLowerCase();
+
+      const filtered = categoriesData.filter(c =>
+        !query || c.title.toLowerCase().includes(query) || c.services.some(s => s.toLowerCase().includes(query))
+      );
+
+      container.innerHTML = filtered.map(cat => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="font-black text-xs text-slate-900">${cat.num}. ${cat.title}</span>
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] font-bold text-slate-500">Rate/Price:</label>
+              <input
+                type="text"
+                value="${cat.rate}"
+                onchange="updateCategoryRate('${cat.id}', this.value)"
+                class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 w-36"
+              />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${cat.services.map((srv, sIdx) => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+                <span>${srv}</span>
+                <button onclick="removeServiceItem('${cat.id}', ${sIdx})" class="text-rose-500 hover:text-rose-700" title="Delete service">
+                  <i class="fa-solid fa-trash-can text-[10px]"></i>
+                </button>
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCategoryRate(catId, newRate) {
+      const cat = categoriesData.find(c => c.id === catId);
+      if (cat) {
+        cat.rate = newRate.trim() || "Custom Quote";
+        saveCategoriesState();
+        renderServiceGrid();
+        showToast(`Updated rate for ${cat.title}`, "success");
+      }
+    }
+
+    function removeServiceItem(catId, serviceIndex) {
+      const cat = categoriesData.find(c => c.id === catId);
+      if (cat && cat.services.length > 1) {
+        cat.services.splice(serviceIndex, 1);
+        saveCategoriesState();
+        renderAdminEditor();
+        renderServiceGrid();
+        showToast("Service item removed.", "info");
+      } else {
+        showToast("Each category must keep at least 1 service.", "error");
+      }
+    }
+
+    function populateAdminCategorySelect() {
+      const select = document.getElementById("adminTargetCategorySelect");
+      select.innerHTML = categoriesData.map(c => `<option value="${c.id}">${c.num}. ${c.title}</option>`).join("");
+    }
+
+    function adminAddServiceToCategory(event) {
+      event.preventDefault();
+      const catId = document.getElementById("adminTargetCategorySelect").value;
+      const srvName = document.getElementById("adminNewServiceName").value.trim();
+      const cat = categoriesData.find(c => c.id === catId);
+      if (cat && srvName) {
+        cat.services.push(srvName);
+        saveCategoriesState();
+        document.getElementById("adminNewServiceName").value = "";
+        renderAdminEditor();
+        renderServiceGrid();
+        showToast(`Added "${srvName}" to ${cat.title}!`, "success");
+      }
+    }
+
+    function adminAddNewCategory(event) {
+      event.preventDefault();
+      const title = document.getElementById("adminNewCatTitle").value.trim().toUpperCase();
+      const rate = document.getElementById("adminNewCatRate").value.trim();
+      const itemsRaw = document.getElementById("adminNewCatItems").value;
+      const services = itemsRaw.split(",").map(s => s.trim()).filter(Boolean);
+
+      if (!title || services.length === 0) return;
+
+      const newCat = {
+        id: `cat-${Date.now()}`,
+        num: categoriesData.length + 1,
+        title,
+        icon: "fa-star",
+        rate,
+        services
+      };
+
+      categoriesData.push(newCat);
+      saveCategoriesState();
+      populateCategoryDropdown();
+      populateAdminCategorySelect();
+      renderAdminEditor();
+      renderServiceGrid();
+      event.target.reset();
+      showToast(`New category "${title}" created!`, "success");
+    }
+
+    function saveCustomImages() {
+      const bg = document.getElementById("adminHeroBgInput").value.trim();
+      const tech = document.getElementById("adminHeroTechInput").value.trim();
+      if (bg) {
+        document.getElementById("heroBgImage").src = bg;
+        localStorage.setItem("srj_hero_bg", bg);
+      }
+      if (tech) {
+        document.getElementById("heroTechnicianImage").src = tech;
+        localStorage.setItem("srj_hero_tech", tech);
+      }
+      showToast("Homepage images updated successfully!", "success");
+    }
+
+    function renderAdminBookings() {
+      const container = document.getElementById("adminBookingsList");
+      const bookings = JSON.parse(localStorage.getItem("srj_bookings_v1") || "[]");
+      document.getElementById("bookingCountAdmin").textContent = bookings.length;
+
+      if (bookings.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No customer bookings recorded in this browser yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-amber-700">${b.bookingId}</span>
+            <span class="text-slate-400">${b.timestamp}</span>
+          </div>
+          <p class="font-bold text-slate-900">Customer: ${b.name} (${b.phone1} / ${b.phone2})</p>
+          <p class="text-slate-600">Address: ${b.address}</p>
+          <p class="text-teal-700 font-semibold">Services: ${b.services.join(", ")}</p>
+        </div>
+      `).join("");
+    }
+
+    function resetDefaultData() {
+      localStorage.removeItem("srj_categories_v1");
+      categoriesData = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      populateCategoryDropdown();
+      populateAdminCategorySelect();
+      renderAdminEditor();
+      renderServiceGrid();
+      showToast("All 39 categories restored to original defaults.", "info");
+    }
+
+    // Initialize Application on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      loadAppsScriptConfig();
+      loadAppState();
+      populateCategoryDropdown();
+      renderServiceGrid();
+    });
+  </script>
+</body>
+</html>
